@@ -78,6 +78,37 @@
     font-size: 14px;
   }
   footer a { color: var(--muted); }
+  .dl {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 20px 18px;
+    margin: 30px 0 6px;
+    text-align: center;
+  }
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 700;
+    padding: 15px 42px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(26, 115, 232, .25);
+  }
+  .btn:active { transform: translateY(1px); }
+  .ver {
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .hint {
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+  }
 </style>
 </head>
 <body>
@@ -86,6 +117,12 @@
   <p class="en">Video Download — an Android app by Walid Kishk</p>
 
   <p class="lead">متصفح داخل التطبيق يكتشف مقاطع الفيديو في أي صفحة تفتحها، وينزّلها إلى جهازك. بدون إعلانات.</p>
+
+  <div class="dl">
+    <a class="btn" href="video-download-latest.apk" download="video-download-1.0.92.apk">تنزيل التطبيق</a>
+    <p class="ver">الإصدار 1.0.92 · ٥٫٨ م.ب · أندرويد ٥ وأحدث</p>
+    <p class="hint">اضغط الزر فينزل ملف التطبيق مباشرة من هذه الصفحة. افتح الملف بعد التنزيل واضغط «تثبيت»، وإذا سألك الجهاز عن السماح بالتثبيت من هذا المصدر فاسمح به.</p>
+  </div>
 
   <h2>ما يفعله التطبيق</h2>
   <ul>
