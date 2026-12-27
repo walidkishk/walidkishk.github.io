@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تنزيل الفيديو — Video Download</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #16181d;
+    --muted: #5b6270;
+    --line: #e3e6ec;
+    --card: #f7f8fa;
+    --accent: #1a73e8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101216;
+      --fg: #eef0f4;
+      --muted: #a2a9b6;
+      --line: #262a33;
+      --card: #171a20;
+      --accent: #7aa7ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    line-height: 1.8;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 56px 22px 72px;
+  }
+  h1 {
+    font-size: 34px;
+    margin: 0 0 6px;
+    letter-spacing: -0.5px;
+  }
+  .en {
+    color: var(--muted);
+    font-size: 15px;
+    direction: ltr;
+    text-align: right;
+    margin: 0 0 28px;
+  }
+  .lead {
+    font-size: 19px;
+    margin: 0 0 32px;
+  }
+  h2 {
+    font-size: 19px;
+    margin: 36px 0 12px;
+  }
+  ul {
+    margin: 0;
+    padding-inline-start: 22px;
+  }
+  li { margin: 0 0 8px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin: 28px 0 0;
+  }
+  .card p { margin: 0; }
+  a { color: var(--accent); }
+  footer {
+    margin-top: 44px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+  }
+  footer a { color: var(--muted); }
+  .dl {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 20px 18px;
+    margin: 30px 0 6px;
+    text-align: center;
+  }
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 700;
+    padding: 15px 42px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(26, 115, 232, .25);
+  }
+  .btn:active { transform: translateY(1px); }
+  .ver {
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .hint {
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>تنزيل الفيديو</h1>
+  <p class="en">Video Download — an Android app by Walid Kishk</p>
+
+  <p class="lead">متصفح داخل التطبيق يكتشف مقاطع الفيديو في أي صفحة تفتحها، وينزّلها إلى جهازك. بدون إعلانات.</p>
+
+  <div class="dl">
+    <a class="btn" href="video-download-latest.apk" download="video-download-1.0.97.apk">تنزيل التطبيق</a>
+    <p class="ver">الإصدار 1.0.97 · ٥٫٨ م.ب · أندرويد ٥ وأحدث</p>
+    <p class="hint">اضغط الزر فينزل ملف التطبيق مباشرة من هذه الصفحة. افتح الملف بعد التنزيل واضغط «تثبيت»، وإذا سألك الجهاز عن السماح بالتثبيت من هذا المصدر فاسمح به.</p>
+  </div>
+
+  <h2>ما يفعله التطبيق</h2>
+  <ul>
+    <li>يكتشف ملفات الفيديو في الصفحة التي تتصفحها ويعرضها في تبويب «علامة تبويب».</li>
+    <li>يعرض الجودات والسيرفرات المتاحة لتختار ما تريد تنزيله.</li>
+    <li>يدير التنزيلات في تبويبين: «تقدّم» و«انتهى».</li>
+    <li>علامات مرجعية للصفحات، مع تصدير واستيراد بصيغة HTML.</li>
+    <li>مزامنة اختيارية للعلامات مع حسابك أنت على Google Drive.</li>
+    <li>وضع ليلي ووضع نهاري.</li>
+  </ul>
+
+  <div class="card">
+    <p>المزامنة اختيارية تمامًا. إن فعّلتها، تُحفظ العلامات وصورها في مجلد بيانات التطبيق داخل حسابك على Google Drive، ولا تُرسل إلى أي جهة أخرى. التفاصيل في <a href="privacy.html">سياسة الخصوصية</a>.</p>
+  </div>
+
+  <footer>
+    للتواصل: <a href="mailto:ledokishk@gmail.com">ledokishk@gmail.com</a> · <a href="privacy.html">سياسة الخصوصية</a>
+  </footer>
+</main>
+</body>
+</html>
