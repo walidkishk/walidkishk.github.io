@@ -3,144 +3,178 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تنزيل الفيديو — Video Download</title>
+<title>تنزيل الفيديو — تحميل التطبيق</title>
+<meta name="description" content="تنزيل الفيديو: تطبيق أندرويد يكتشف الفيديو في الصفحة اللي بتفتحها وينزّله، بدون إعلانات. حمّل أحدث نسخة.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-192.png">
+<meta property="og:title" content="تنزيل الفيديو — تحميل التطبيق">
+<meta property="og:description" content="تطبيق أندرويد يكتشف الفيديو في الصفحة وينزّله، بدون إعلانات.">
+<meta property="og:url" content="https://walidkishk.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://walidkishk.github.io/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="تنزيل الفيديو — تحميل التطبيق">
+<meta name="twitter:description" content="تطبيق أندرويد يكتشف الفيديو في الصفحة وينزّله، بدون إعلانات.">
+<meta name="twitter:image" content="https://walidkishk.github.io/icon-512.png">
 <style>
-  :root {
-    --bg: #ffffff;
-    --fg: #16181d;
-    --muted: #5b6270;
-    --line: #e3e6ec;
-    --card: #f7f8fa;
-    --accent: #1a73e8;
+  :root{
+    --bg:#000000;
+    --bg2:#0A2A1E;
+    --card:#0B2519;
+    --line:rgba(62,227,155,.16);
+    --txt:#EAF6F0;
+    --muted:#9DB8AC;
+    --green:#35E39B;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #101216;
-      --fg: #eef0f4;
-      --muted: #a2a9b6;
-      --line: #262a33;
-      --card: #171a20;
-      --accent: #7aa7ff;
-    }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic","Droid Arabic Naskh",Arial,sans-serif;
+    color:var(--txt);
+    background:
+      radial-gradient(120% 60% at 50% 0%, #0E3A29 0%, rgba(14,58,41,0) 60%),
+      linear-gradient(180deg, var(--bg) 0%, #061A12 45%, var(--bg2) 100%);
+    background-attachment:fixed;
+    line-height:1.75;
+    font-size:17px;
   }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--fg);
-    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-    line-height: 1.8;
+  .wrap{max-width:480px;margin:0 auto;padding:24px 18px 40px}
+  header{text-align:center;padding:8px 0 20px}
+  .mark{
+    width:88px;height:88px;border-radius:22px;display:inline-block;
+    box-shadow:0 10px 30px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.06);
   }
-  main {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 56px 22px 72px;
+  h1{font-size:30px;margin:14px 0 6px;letter-spacing:.5px}
+  .tag{margin:0;color:var(--muted);font-size:16px}
+  .cta{margin:22px 0 10px}
+  .btn{
+    display:block;text-align:center;text-decoration:none;
+    background:linear-gradient(180deg,#3BF0A6,#22C783);
+    color:#04231A;font-weight:800;font-size:20px;
+    padding:18px 16px;border-radius:16px;
+    box-shadow:0 10px 24px rgba(53,227,155,.28);
+    -webkit-tap-highlight-color:transparent;
   }
-  h1 {
-    font-size: 34px;
-    margin: 0 0 6px;
-    letter-spacing: -0.5px;
+  .btn:active{transform:translateY(1px)}
+  .meta{text-align:center;color:var(--muted);font-size:14px;margin:12px 0 0}
+  .meta b{color:var(--txt);font-weight:600}
+  section{margin-top:30px}
+  h2{font-size:19px;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+  h2::before{content:"";width:6px;height:20px;border-radius:3px;background:var(--green);display:inline-block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 16px}
+  ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+  ol.steps li{
+    counter-increment:s;position:relative;
+    padding:14px 46px 14px 0;border-bottom:1px solid rgba(255,255,255,.06);
   }
-  .en {
-    color: var(--muted);
-    font-size: 15px;
-    direction: ltr;
-    text-align: right;
-    margin: 0 0 28px;
+  ol.steps li:last-child{border-bottom:0}
+  ol.steps li::before{
+    content:counter(s);
+    position:absolute;right:0;top:14px;
+    width:30px;height:30px;border-radius:10px;
+    background:rgba(53,227,155,.12);color:var(--green);
+    font-weight:800;font-size:15px;
+    display:flex;align-items:center;justify-content:center;
   }
-  .lead {
-    font-size: 19px;
-    margin: 0 0 32px;
+  ol.steps b{display:block;margin-bottom:2px}
+  ol.steps span{color:var(--muted);font-size:15px}
+  ul.feat{list-style:none;margin:0;padding:0}
+  ul.feat li{
+    padding:12px 30px 12px 0;position:relative;border-bottom:1px solid rgba(255,255,255,.06);
+    font-size:16px;
   }
-  h2 {
-    font-size: 19px;
-    margin: 36px 0 12px;
+  ul.feat li:last-child{border-bottom:0}
+  ul.feat li::before{
+    content:"";position:absolute;right:2px;top:20px;width:14px;height:8px;
+    border-right:2.5px solid var(--green);border-bottom:2.5px solid var(--green);
+    transform:rotate(45deg);
   }
-  ul {
-    margin: 0;
-    padding-inline-start: 22px;
+  .note{
+    margin-top:18px;font-size:15px;color:var(--muted);
+    background:rgba(53,227,155,.06);border:1px solid var(--line);
+    border-radius:14px;padding:14px 16px;
   }
-  li { margin: 0 0 8px; }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 18px 20px;
-    margin: 28px 0 0;
-  }
-  .card p { margin: 0; }
-  a { color: var(--accent); }
-  footer {
-    margin-top: 44px;
-    padding-top: 18px;
-    border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 14px;
-  }
-  footer a { color: var(--muted); }
-  .dl {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 22px 20px 18px;
-    margin: 30px 0 6px;
-    text-align: center;
-  }
-  .btn {
-    display: inline-block;
-    background: var(--accent);
-    color: #fff;
-    text-decoration: none;
-    font-size: 20px;
-    font-weight: 700;
-    padding: 15px 42px;
-    border-radius: 12px;
-    box-shadow: 0 6px 18px rgba(26, 115, 232, .25);
-  }
-  .btn:active { transform: translateY(1px); }
-  .ver {
-    margin: 12px 0 0;
-    color: var(--muted);
-    font-size: 14px;
-  }
-  .hint {
-    margin: 10px 0 0;
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.7;
+  footer{margin-top:34px;text-align:center;color:#7E9A8D;font-size:13px}
+  footer a{color:#8FBFA9}
+  a{color:var(--green)}
+  code{
+    direction:ltr;unicode-bidi:isolate;display:inline-block;
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;
+    background:rgba(255,255,255,.08);border-radius:6px;padding:0 6px;
+    color:#DFF3E8;
   }
 </style>
 </head>
 <body>
-<main>
-  <h1>تنزيل الفيديو</h1>
-  <p class="en">Video Download — an Android app by Walid Kishk</p>
+<div class="wrap">
 
-  <p class="lead">متصفح داخل التطبيق يكتشف مقاطع الفيديو في أي صفحة تفتحها، وينزّلها إلى جهازك. بدون إعلانات.</p>
+  <header>
+    <img class="mark" src="icon-192.png" width="88" height="88" alt="تنزيل الفيديو">
+    <h1>تنزيل الفيديو</h1>
+    <p class="tag">متصفح جوه التطبيق بيكتشف الفيديو في الصفحة اللي بتفتحها وينزّله، بدون إعلانات.</p>
+  </header>
 
-  <div class="dl">
-    <a class="btn" href="video-download-latest.apk" download="video-download-1.1.6.apk">تنزيل التطبيق</a>
-    <p class="ver">الإصدار 1.1.6 · ٥٫٨ م.ب · أندرويد ٥ وأحدث</p>
-    <p class="hint">اضغط الزر فينزل ملف التطبيق مباشرة من هذه الصفحة. افتح الملف بعد التنزيل واضغط «تثبيت»، وإذا سألك الجهاز عن السماح بالتثبيت من هذا المصدر فاسمح به.</p>
+  <div class="cta">
+    <a class="btn" id="dl" href="video-download-latest.apk" rel="nofollow" download="video-download-1.1.6.apk">تحميل التطبيق</a>
+    <p class="meta" id="verline">الإصدار <b>1.1.6</b> · الحجم <b>5.6 ميجا</b> · أندرويد <b>5.0</b> وأحدث</p>
   </div>
 
-  <h2>ما يفعله التطبيق</h2>
-  <ul>
-    <li>يكتشف ملفات الفيديو في الصفحة التي تتصفحها ويعرضها في تبويب «علامة تبويب».</li>
-    <li>يعرض الجودات والسيرفرات المتاحة لتختار ما تريد تنزيله.</li>
-    <li>يدير التنزيلات في تبويبين: «تقدّم» و«انتهى».</li>
-    <li>علامات مرجعية للصفحات، مع تصدير واستيراد بصيغة HTML.</li>
-    <li>مزامنة اختيارية للعلامات مع حسابك أنت على Google Drive.</li>
-    <li>وضع ليلي ووضع نهاري.</li>
-  </ul>
+  <section>
+    <h2>خطوات التركيب</h2>
+    <div class="card">
+      <ol class="steps">
+        <li><b>نزّل الملف</b><span>اضغط زر «تحميل التطبيق» فوق، واستنى التنزيل يخلص.</span></li>
+        <li><b>افتح الملف واسمح بالتثبيت</b><span>لو النظام قال إن التثبيت من مصدر غير معروف، اختار «السماح» للمتصفح أو مدير الملفات اللي فتح الملف، وكمّل التثبيت.</span></li>
+        <li><b>افتح تنزيل الفيديو</b><span>بعد التثبيت افتح التطبيق من الشاشة.</span></li>
+        <li><b>افتح الموقع اللي فيه الفيديو</b><span>اكتب الرابط في خانة البحث فوق، أو الصق الرابط في شريط اللصق، أو اختار موقع من اللي تحت.</span></li>
+        <li><b>اضغط زر التحميل العايم</b><span>أول ما التطبيق يلاقي فيديو، الزر بيبقى برتقاني. اضغط عليه، اختار الجودة، واضغط «تحميل».</span></li>
+      </ol>
+    </div>
+  </section>
 
-  <div class="card">
-    <p>المزامنة اختيارية تمامًا. إن فعّلتها، تُحفظ العلامات وصورها في مجلد بيانات التطبيق داخل حسابك على Google Drive، ولا تُرسل إلى أي جهة أخرى. التفاصيل في <a href="privacy.html">سياسة الخصوصية</a>.</p>
-  </div>
+  <section>
+    <h2>إيه اللي في التطبيق</h2>
+    <div class="card">
+      <ul class="feat">
+        <li>بيكتشف الفيديو لوحده في الصفحة اللي فاتحها، من غير ما تنسخ رابط.</li>
+        <li>اختيار الجودة قبل التحميل، مع الحجم، وصوت فقط <code>m4a</code> لو عايز الصوت لوحده.</li>
+        <li>التحميل بيكمّل من مكانه لو وقف أو قفلت التطبيق، والبايت اللي نزل مش بيروح.</li>
+        <li>صفحة «تقدّم» فيها سرعة التحميل والنسبة، وصفحة «انتهى» فيها اللي خلص.</li>
+        <li>سجل بحث وعلامات مرجعية، ووضع ليلي ونهاري.</li>
+        <li>زر تحديث جوه التطبيق بيجيب أحدث نسخة لوحده.</li>
+        <li>من غير إعلانات.</li>
+      </ul>
+    </div>
+    <p class="note">التطبيق بيشتغل على المواقع اللي بتبث الفيديو مباشرة. المواقع اللي بتشغّل الفيديو من مشغّل محمي ممكن ماتشتغلش.</p>
+  </section>
 
   <footer>
-    للتواصل: <a href="mailto:ledokishk@gmail.com">ledokishk@gmail.com</a> · <a href="privacy.html">سياسة الخصوصية</a>
+    <p>تنزيل الفيديو · بدون إعلانات</p>
+    <p><a href="privacy.html">سياسة الخصوصية</a> · <a href="mailto:ledokishk@gmail.com">ledokishk@gmail.com</a></p>
   </footer>
-</main>
+
+</div>
+<script>
+(function(){
+  var meta=document.getElementById('verline');
+  if(!meta||!window.fetch) return;
+  var done=false;
+  var ctl=window.AbortController?new AbortController():null;
+  var timer=setTimeout(function(){ if(!done && ctl) ctl.abort(); }, 4500);
+  fetch('https://api.github.com/repos/walidkishk/tanzil-alfidyo/releases/latest', ctl?{signal:ctl.signal}:{})
+    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(j){
+      var tag=String(j.tag_name||'').replace(/^v/i,'');
+      if(!/^[0-9][0-9.]*$/.test(tag)) throw 0;
+      var apk=(j.assets||[]).filter(function(a){ return /\.apk$/i.test(a.name); })[0];
+      var mb=apk&&apk.size?(apk.size/1048576).toFixed(1):0;
+      meta.innerHTML='الإصدار <b>'+tag+'</b>'+(mb?' · الحجم <b>'+mb+' ميجا</b>':'')+' · أندرويد <b>5.0</b> وأحدث';
+      done=true; clearTimeout(timer);
+    })
+    .catch(function(){ /* keep the printed line: it is correct for the APK beside it */ });
+})();
+</script>
 </body>
 </html>
