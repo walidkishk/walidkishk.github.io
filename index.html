@@ -168,25 +168,5 @@
   </footer>
 
 </div>
-<script>
-(function(){
-  var meta=document.getElementById('verline');
-  if(!meta||!window.fetch) return;
-  var done=false;
-  var ctl=window.AbortController?new AbortController():null;
-  var timer=setTimeout(function(){ if(!done && ctl) ctl.abort(); }, 4500);
-  fetch('https://api.github.com/repos/walidkishk/tanzil-alfidyo/releases/latest', ctl?{signal:ctl.signal}:{})
-    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-    .then(function(j){
-      var tag=String(j.tag_name||'').replace(/^v/i,'');
-      if(!/^[0-9][0-9.]*$/.test(tag)) throw 0;
-      var apk=(j.assets||[]).filter(function(a){ return /\.apk$/i.test(a.name); })[0];
-      var mb=apk&&apk.size?(apk.size/1048576).toFixed(1):0;
-      meta.innerHTML='الإصدار <b>'+tag+'</b>'+(mb?' · الحجم <b>'+mb+' ميجا</b>':'')+' · أندرويد <b>5.0</b> وأحدث';
-      done=true; clearTimeout(timer);
-    })
-    .catch(function(){ /* keep the printed line: it is correct for the APK beside it */ });
-})();
-</script>
 </body>
 </html>
